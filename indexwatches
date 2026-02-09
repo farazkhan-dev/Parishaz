@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parishaz Neo-Watch | Future on Your Wrist</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root { 
+            --neon-cyan: #00f2ff; 
+            --neon-purple: #bc13fe;
+            --dark-bg: #020617;
+            --card-bg: rgba(15, 23, 42, 0.8);
+        }
+        
+        body { 
+            background-color: var(--dark-bg); 
+            color: #f8fafc; 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+            scroll-behavior: smooth;
+        }
+        
+        .tech-font { font-family: 'Orbitron', sans-serif; }
+        
+        .neon-border { 
+            border: 1px solid rgba(0, 242, 255, 0.3); 
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.1); 
+        }
+        
+        .neon-text { 
+            color: var(--neon-cyan); 
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5); 
+        }
+        
+        .grad-bg { 
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); 
+        }
+        
+        .grad-text {
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Tech Grid Background */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+        }
+
+        /* Floating animation for watch */
+        .watch-float { 
+            animation: floating 4s ease-in-out infinite; 
+        }
+        
+        @keyframes floating { 
+            0%, 100% { transform: translateY(0) rotate(0deg); } 
+            25% { transform: translateY(-15px) rotate(-1deg); }
+            75% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        /* Pulse animation */
+        .pulse { 
+            animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; 
+        }
+        
+        @keyframes pulse-ring { 
+            0% { transform: scale(.33); } 
+            80%, 100% { opacity: 0; } 
+        }
+
+        /* Specification cards */
+        .spec-card { 
+            background: rgba(30, 41, 59, 0.5); 
+            backdrop-filter: blur(10px); 
+            border-left: 4px solid var(--neon-cyan); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border-radius: 8px;
+        }
+        
+        .spec-card:hover { 
+            background: rgba(30, 41, 59, 0.9); 
+            transform: translateY(-10px) translateX(5px);
+            box-shadow: 0 15px 30px rgba(0, 242, 255, 0.15);
+        }
+
+        /* Modal styling */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            inset: 0; 
+            background: rgba(0,0,0,0.9); 
+            backdrop-filter: blur(20px); 
+            align-items: center; 
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-cyan), var(--neon-purple));
+            border-radius: 10px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .modal-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body class="bg-grid">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 py-4 px-6 md:px-10 flex justify-between items-center border-b border-white/5 bg-slate-950/90 backdrop-blur-md">
+        <div class="text-xl md:text-2xl font-bold tech-font tracking-tighter neon-text" data-aos="fade-right">
+            <span class="grad-text">NEO</span> PARISHAZ
+        </div>
+        <div class="hidden md:flex space-x-8 text-xs uppercase tracking-[0.2em]">
+            <a href="#hero" class="hover:text-cyan-400 transition hover:underline underline-offset-4">Home</a>
+            <a href="#features" class="hover:text-cyan-400 transition hover:underline underline-offset-4">Specs</a>
+            <a href="#collection" class="hover:text-cyan-400 transition hover:underline underline-offset-4">Models</a>
+            <a href="#reviews" class="hover:text-cyan-400 transition hover:underline underline-offset-4">Reviews</a>
+        </div>
+        <a href="https://wa.me/923705719770?text=Hello!%20I'm%20interested%20in%20Neo%20Parishaz%20smartwatch." 
+           target="_blank"
+           class="grad-bg text-black font-bold px-5 py-2 rounded-sm text-xs tracking-widest hover:scale-105 transition shadow-lg">
+            PRE-ORDER
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center pt-16 px-4">
+        <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" data-aos-delay="200">
+                <span class="text-cyan-500 font-mono text-sm tracking-widest mb-4 block">CORE VERSION 4.0 // 2026</span>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl tech-font font-bold mb-6 leading-tight hero-title">
+                    THE <span class="grad-text">ULTIMATE</span><br>WEARABLE.
+                </h1>
+                <p class="text-gray-300 text-lg mb-10 max-w-lg leading-relaxed">
+                    Experience a sapphire crystal display, 7-day battery life, and AI-driven health tracking. 
+                    Your lifestyle, upgraded with cutting-edge technology that adapts to your needs.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <button onclick="openModal(1)" class="grad-bg text-black px-8 py-4 font-bold tech-font text-sm hover:shadow-lg hover:shadow-cyan-500/30 transition">
+                        ORDER NOW
+                    </button>
+                    <div class="flex items-center space-x-3 bg-slate-900/50 p-4 rounded-lg">
+                        <div class="relative">
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <div class="absolute inset-0 w-3 h-3 bg-green-500 rounded-full animate-ping"></div>
+                        </div>
+                        <span class="text-xs font-mono uppercase text-gray-300">Live: <span id="order-count">142</span> Orders today</span>
+                    </div>
+                </div>
+                
+                <div class="mt-12 grid grid-cols-3 gap-4">
+                    <div class="text-center">
+                        <div class="tech-font text-2xl neon-text">7<span class="text-sm">days</span></div>
+                        <div class="text-xs text-gray-400">Battery Life</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="tech-font text-2xl neon-text">5<span class="text-sm">ATM</span></div>
+                        <div class="text-xs text-gray-400">Waterproof</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="tech-font text-2xl neon-text">24/7</div>
+                        <div class="text-xs text-gray-400">Health Tracking</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative flex justify-center" data-aos="zoom-in" data-aos-delay="400">
+                <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 blur-[120px] rounded-full"></div>
+                <div class="relative z-10">
+                    <img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Neo Parishaz Smartwatch" 
+                         class="watch-float w-full max-w-lg h-auto rounded-[40px] shadow-2xl border border-cyan-500/20">
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl"></div>
+                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 container mx-auto px-6">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="tech-font text-4xl md:text-5xl mb-4">TECH <span class="grad-text">SPECIFICATIONS</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Discover the cutting-edge technology that makes Neo Parishaz the most advanced smartwatch on the market.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="spec-card p-8" data-aos="fade-up">
+                <div class="flex items-center mb-6">
+                    <i class="fas fa-microchip text-3xl neon-text mr-4"></i>
+                    <h3 class="tech-font text-2xl">AI Engine</h3>
+                </div>
+                <p class="text-gray-300 mb-4">Self-optimizing processor for zero-lag performance and predictive intelligence.</p>
+                <ul class="text-sm text-gray-400 space-y-2">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Neural processing unit</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Adaptive performance</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> 64-bit architecture</li>
+                </ul>
+            </div>
+            
+            <div class="spec-card p-8" data-aos="fade-up" data-aos-delay="200">
+                <div class="flex items-center mb-6">
+                    <i class="fas fa-heartbeat text-3xl neon-text mr-4"></i>
+                    <h3 class="tech-font text-2xl">Health Guard</h3>
+                </div>
+                <p class="text-gray-300 mb-4">24/7 comprehensive health monitoring with medical-grade sensors.</p>
+                <ul class="text-sm text-gray-400 space-y-2">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> ECG & Heart Rate</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Blood Oxygen (SpO2)</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Sleep & Stress tracking</li>
+                </ul>
+            </div>
+            
+            <div class="spec-card p-8" data-aos="fade-up" data-aos-delay="400">
+                <div class="flex items-center mb-6">
+                    <i class="fas fa-water text-3xl neon-text mr-4"></i>
+                    <h3 class="tech-font text-2xl">5ATM Waterproof</h3>
+                </div>
+                <p class="text-gray-300 mb-4">Designed for extreme conditions with superior water and dust resistance.</p>
+                <ul class="text-sm text-gray-400 space-y-2">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Swim-proof design</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Corrosion resistant</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Military-grade durability</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center" data-aos="fade-up">
+            <div class="p-6 bg-slate-900/50 rounded-lg">
+                <div class="tech-font text-3xl neon-text mb-2">1.5"</div>
+                <div class="text-sm text-gray-400">AMOLED Display</div>
+            </div>
+            <div class="p-6 bg-slate-900/50 rounded-lg">
+                <div class="tech-font text-3xl neon-text mb-2">512MB</div>
+                <div class="text-sm text-gray-400">RAM + 8GB Storage</div>
+            </div>
+            <div class="p-6 bg-slate-900/50 rounded-lg">
+                <div class="tech-font text-3xl neon-text mb-2">30+</div>
+                <div class="text-sm text-gray-400">Sports Modes</div>
+            </div>
+            <div class="p-6 bg-slate-900/50 rounded-lg">
+                <div class="tech-font text-3xl neon-text mb-2">Qi</div>
+                <div class="text-sm text-gray-400">Wireless Charging</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Section -->
+    <section id="collection" class="py-24 bg-slate-950/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="tech-font text-4xl md:text-5xl mb-4">EXPLORE <span class="grad-text">MODELS</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Choose the Neo Parishaz model that matches your style and needs.</p>
+            </div>
+            
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Products will be loaded here -->
+            </div>
+            
+            <div class="mt-20 text-center" data-aos="fade-up">
+                <h3 class="tech-font text-2xl mb-6">CUSTOMIZATION OPTIONS</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="px-6 py-3 bg-slate-900/70 rounded-full border border-cyan-500/30">
+                        <span class="text-sm">6 Watch Faces</span>
+                    </div>
+                    <div class="px-6 py-3 bg-slate-900/70 rounded-full border border-cyan-500/30">
+                        <span class="text-sm">Interchangeable Bands</span>
+                    </div>
+                    <div class="px-6 py-3 bg-slate-900/70 rounded-full border border-cyan-500/30">
+                        <span class="text-sm">Personalized AI Assistant</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 container mx-auto px-6">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="tech-font text-4xl md:text-5xl mb-4">USER <span class="grad-text">FEEDBACK</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Hear what our users have to say about their Neo Parishaz experience.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="p-8 bg-slate-900 border border-white/5 rounded-xl" data-aos="fade-right">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center">
+                        <span class="font-bold">ZK</span>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-bold">Zayn Khan</h4>
+                        <p class="text-sm text-gray-500">Tech Enthusiast</p>
+                    </div>
+                    <div class="ml-auto text-amber-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-300 italic mb-4">"SYSTEM VERIFIED: Best battery life I've seen in any smartwatch yet. Lasts through my entire workweek without needing a charge."</p>
+                <div class="text-xs text-gray-500">Verified Purchase • 2 weeks ago</div>
+            </div>
+            
+            <div class="p-8 bg-slate-900 border border-white/5 rounded-xl" data-aos="fade-up" data-aos-delay="200">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                        <span class="font-bold">AM</span>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-bold">Ayesha Malik</h4>
+                        <p class="text-sm text-gray-500">Fitness Coach</p>
+                    </div>
+                    <div class="ml-auto text-amber-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <p class="text-gray-300 italic mb-4">"INTERFACE: The UI is so clean and fast. It feels like 2030 tech. My clients love the detailed workout analytics."</p>
+                <div class="text-xs text-gray-500">Verified Purchase • 1 month ago</div>
+            </div>
+            
+            <div class="p-8 bg-slate-900 border border-white/5 rounded-xl" data-aos="fade-left" data-aos-delay="400">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500 flex items-center justify-center">
+                        <span class="font-bold">RS</span>
+                    </div>
+                    <div class="ml-4">
+                        <h4 class="text-lg font-bold">Rohan Singh</h4>
+                        <p class="text-sm text-gray-500">Business Executive</p>
+                    </div>
+                    <div class="ml-auto text-amber-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-300 italic mb-4">"The build quality is exceptional. The titanium model looks professional and handles my busy schedule perfectly."</p>
+                <div class="text-xs text-gray-500">Verified Purchase • 3 days ago</div>
+            </div>
+        </div>
+        
+        <div class="mt-12 text-center">
+            <a href="#" class="inline-flex items-center text-cyan-400 hover:text-cyan-300 transition">
+                <span>View all 247 reviews</span>
+                <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-16 pb-8 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <h2 class="tech-font text-2xl grad-text mb-4">NEO PARISHAZ</h2>
+                    <p class="text-gray-500 text-sm">Redefining wearable technology with innovation and style.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold mb-4 text-gray-300">PRODUCT</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#features" class="text-gray-500 hover:text-cyan-400 transition text-sm">Specifications</a></li>
+                        <li><a href="#collection" class="text-gray-500 hover:text-cyan-400 transition text-sm">Models</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition text-sm">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold mb-4 text-gray-300">SUPPORT</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition text-sm">User Manual</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition text-sm">FAQs</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-cyan-400 transition text-sm">Warranty</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-bold mb-4 text-gray-300">CONNECT</h3>
+                    <div class="flex space-x-4 text-xl text-gray-400">
+                        <a href="#" class="hover:text-cyan-400 transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-gray-500 text-sm">Subscribe for updates</p>
+                        <div class="flex mt-2">
+                            <input type="email" placeholder="Your email" class="bg-slate-900 px-4 py-2 rounded-l-lg flex-grow text-sm">
+                            <button class="grad-bg text-black px-4 py-2 rounded-r-lg text-sm font-bold">Join</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-white/5 text-center">
+                <p class="text-gray-600 text-xs tracking-[0.2em] uppercase mb-2">Evolution Starts Here</p>
+                <p class="text-gray-500 text-xs">&copy; 2026 Neo Parishaz. All rights reserved. | <a href="#" class="hover:text-cyan-400 transition">Privacy Policy</a> | <a href="#" class="hover:text-cyan-400 transition">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="pModal" class="modal">
+        <div class="bg-slate-950 w-full max-w-4xl flex flex-col md:flex-row border border-cyan-500/30 overflow-hidden shadow-[0_0_50px_rgba(0,242,255,0.2)] rounded-xl modal-content">
+            <button onclick="closeModal()" class="absolute top-6 right-8 text-3xl hover:text-cyan-400 transition z-20">&times;</button>
+            <div class="md:w-1/2 p-8 flex items-center justify-center bg-gradient-to-br from-slate-900 to-black">
+                <img id="mImg" src="" alt="Watch Model" class="max-h-[400px] object-contain watch-float">
+            </div>
+            <div class="md:w-1/2 p-10 flex flex-col justify-center bg-slate-950">
+                <div>
+                    <span class="text-cyan-500 font-mono text-xs tracking-widest mb-2 block">LIMITED EDITION</span>
+                    <h2 id="mName" class="tech-font text-4xl mb-4 neon-text"></h2>
+                    <p id="mDesc" class="text-gray-300 text-base leading-relaxed mb-6"></p>
+                    
+                    <div class="mb-8">
+                        <div class="flex items-center mb-4">
+                            <span class="text-gray-400 mr-4">Color:</span>
+                            <div class="flex space-x-3">
+                                <div class="w-6 h-6 rounded-full bg-gray-800 border border-gray-600 cursor-pointer"></div>
+                                <div class="w-6 h-6 rounded-full bg-cyan-900 border border-cyan-500 cursor-pointer"></div>
+                                <div class="w-6 h-6 rounded-full bg-slate-700 border border-gray-400 cursor-pointer"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <span class="text-gray-400 mr-4">Band:</span>
+                            <div class="flex space-x-3">
+                                <div class="px-3 py-1 bg-slate-800 rounded text-xs cursor-pointer">Silicone</div>
+                                <div class="px-3 py-1 bg-slate-800 rounded text-xs cursor-pointer">Leather</div>
+                                <div class="px-3 py-1 bg-slate-800 rounded text-xs cursor-pointer">Metal</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p id="mPrice" class="text-4xl font-bold grad-text mb-1"></p>
+                                <p class="text-gray-500 text-sm">Inclusive of all taxes</p>
+                            </div>
+                            <div class="flex items-center">
+                                <button class="w-10 h-10 flex items-center justify-center border border-gray-700 rounded-l-lg hover:bg-slate-800">-</button>
+                                <div class="w-10 h-10 flex items-center justify-center border-t border-b border-gray-700">1</div>
+                                <button class="w-10 h-10 flex items-center justify-center border border-gray-700 rounded-r-lg hover:bg-slate-800">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button id="waBtn" class="w-full py-4 grad-bg text-black font-bold uppercase tech-font text-sm tracking-widest shadow-lg hover:shadow-cyan-500/30 transition rounded-lg">
+                            <i class="fab fa-whatsapp mr-2"></i> Order via WhatsApp
+                        </button>
+                        <button onclick="closeModal()" class="w-full py-4 border border-cyan-500 text-cyan-400 font-bold uppercase tech-font text-sm tracking-widest hover:bg-cyan-500/10 transition rounded-lg">
+                            Continue Shopping
+                        </button>
+                    </div>
+                    
+                    <div class="mt-8 text-xs text-gray-500 flex items-center">
+                        <i class="fas fa-shipping-fast mr-2"></i>
+                        <span>Free shipping | 30-day return policy | 2-year warranty</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 1000,
+            once: false,
+            offset: 100
+        });
+
+        // Product data
+        const products = [
+            { 
+                id: 1, 
+                name: "Neon Carbon", 
+                price: "Rs. 12,500", 
+                desc: "Carbon fiber casing with ultra-vibrant OLED display. Built for speed and performance with lightweight design.", 
+                img: "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                features: ["Carbon Fiber Body", "OLED Display", "Lightweight", "Sport Band"]
+            },
+            { 
+                id: 2, 
+                name: "Obsidian Pro", 
+                price: "Rs. 15,800", 
+                desc: "Sleek matte finish with advanced 4D sensor tracking and sapphire glass. Premium look for professionals.", 
+                img: "https://images.unsplash.com/photo-1547996160-81bc1a7b3d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                features: ["Matte Finish", "Sapphire Glass", "4D Sensors", "Leather Band"]
+            },
+            { 
+                id: 3, 
+                name: "Titanium Sport", 
+                price: "Rs. 18,200", 
+                desc: "Aerospace grade titanium body. Indestructible and light-weight with enhanced durability for athletes.", 
+                img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                features: ["Titanium Body", "Military Grade", "Enhanced GPS", "Metal Band"]
+            }
+        ];
+
+        // Load products into the grid
+        function loadProducts() {
+            const grid = document.getElementById('product-grid');
+            products.forEach((p, i) => {
+                grid.innerHTML += `
+                    <div class="neon-border bg-slate-900/40 p-6 cursor-pointer hover:bg-slate-800/70 transition-all duration-500 group rounded-xl" 
+                         data-aos="zoom-in" 
+                         data-aos-delay="${i*200}"
+                         onclick="openModal(${p.id})">
+                        <div class="overflow-hidden mb-6 rounded-lg">
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-64 object-cover group-hover:scale-110 transition duration-700">
+                            <div class="absolute top-4 right-4 bg-black/70 px-3 py-1 rounded-full text-xs">
+                                <i class="fas fa-bolt text-amber-400 mr-1"></i> New
+                            </div>
+                        </div>
+                        <h3 class="tech-font text-2xl mb-2">${p.name}</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">${p.desc}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyan-400 font-bold text-xl">${p.price}</span>
+                            <div class="flex items-center">
+                                <span class="text-xs text-gray-500 mr-3">View Details</span>
+                                <i class="fas fa-arrow-right text-[10px] border border-cyan-500 p-2 rounded-full text-cyan-500 group-hover:bg-cyan-500 group-hover:text-black transition"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Open product modal
+        function openModal(id) {
+            const p = products.find(x => x.id === id);
+            document.getElementById('mName').innerText = p.name;
+            document.getElementById('mPrice').innerText = p.price;
+            document.getElementById('mDesc').innerText = p.desc;
+            document.getElementById('mImg').src = p.img;
+            
+            // Set WhatsApp button action
+            document.getElementById('waBtn').onclick = () => {
+                const msg = `ORDER REQUEST - NEO PARISHAZ\n\nModel: ${p.name}\nPrice: ${p.price}\n\nI would like to place an order for this model. Please provide further details.`;
+                window.open(`https://wa.me/923705719770?text=${encodeURIComponent(msg)}`, '_blank');
+            };
+
+            // Show modal
+            document.getElementById('pModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            // Add animation class
+            setTimeout(() => {
+                document.querySelector('.modal-content').classList.add('opacity-100');
+            }, 10);
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('pModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside content
+        document.getElementById('pModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Animate order count
+        function animateOrderCount() {
+            const countElement = document.getElementById('order-count');
+            let count = 142;
+            
+            setInterval(() => {
+                // Randomly increment the count
+                count += Math.floor(Math.random() * 3);
+                countElement.innerText = count;
+                
+                // Add pulse effect
+                countElement.classList.add('scale-110');
+                setTimeout(() => {
+                    countElement.classList.remove('scale-110');
+                }, 300);
+            }, 5000);
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            animateOrderCount();
+            
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
